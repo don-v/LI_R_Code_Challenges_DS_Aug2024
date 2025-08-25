@@ -1,0 +1,199 @@
+---
+title: "R Notebook"
+output: html_notebook
+---
+
+This is an [R Markdown](http://rmarkdown.rstudio.com) Notebook. When you execute code within the notebook, the results appear beneath the code. 
+
+Try executing this chunk by clicking the *Run* button within the chunk or by placing your cursor inside it and pressing *Ctrl+Shift+Enter*. 
+
+```{r, include=FALSE, results='hide'}
+plot(cars)
+```
+
+Add a new chunk by clicking the *Insert Chunk* button on the toolbar or by pressing *Ctrl+Alt+I*.
+
+When you save the notebook, an HTML file containing the code and output will be saved alongside it (click the *Preview* button or press *Ctrl+Shift+K* to preview the HTML file).
+
+The preview shows you a rendered HTML copy of the contents of the editor. Consequently, unlike *Knit*, *Preview* does not run any R code chunks. Instead, the output of the chunk when it was last run in the editor is displayed.
+
+[R markdown reference](https://bookdown.org/yihui/rmarkdown/)
+
+# GETTING STARTED WITH R FOR DATA SCIENCE
+
+## CTI
+08/24/2025: STARTED C01!
+08/24/2025: at 1-2: CC join 3 ds!
+
+## R CODE CHALLENGES: DATA SCIENCE
+
+Install packages as needed
+
+```{r, include=FALSE, results='hide'}
+# INSTALL AND LOAD PACKAGES ################################
+
+# Install pacman ("package manager") if needed
+if (!require("pacman")) install.packages("pacman")
+
+# pacman must already be installed; then load contributed
+# packages (including pacman) with pacman
+pacman::p_load(magrittr, pacman, rio, tidyverse, lubridate, stringr)
+# magrittr: for pipes
+# pacman: for loading/unloading packages
+# rio: for importing data
+# tidyverse: for so many reasons
+```
+
+
+Load "datasets" package.
+
+```{r}
+library(datasets)
+```
+
+Get a list of available datasets.
+
+```{r}
+library(help = "datasets")  # Get list of datasets
+```
+
+### 1: DATA SCIENCE BASICS WITH R
+
+#### 1-1: CC: SUBSETTING
+
+**Subsetting a data file**
+
+The famous artist Michelangelo said, "Every block of stone has a statue inside it, and it's the taks of the sculptor to discover it."
+
+**Your task**: 
+**Result**
+
+Return a vector containing the names of countries (`worldPop$Location`) with population densities (`worldPop$popDensity`) greater than the median density.
+
+**Example**
+Return 
+```
+[1] "Albania"
+[2] "America Samoa"
+[3] "Andorra"
+[4] "Anguilla"
+[5] "Antigua and Barbuda"
+[6] "Armenia"
+```
+... and so on
+
+```{r}
+library(datasets)
+library(help = "datasets")
+```
+
+
+```{r}
+# Function to find the names of countries with population densities greater than the median density.
+highPopDens <- function (worldPopFile) {
+  worldPop <- read.csv(worldPopFile, stringsAsFactors = FALSE)
+  
+  df <- subset(worldPop, Time == 2021 & Variant == "Medium")
+  
+  median_density <- median(worldPop$PopDensity, na.rm = TRUE)
+  
+  high_density <- df[df$PopDensity > median_density, ]
+  
+  return(high_density$Location)
+  
+}
+
+```
+
+#### 1-1: Solution: Subsetting
+
+
+```{r}
+highPopDens <- function(worldPopFile) {
+  
+  worldPop <- read.csv(worldPopFile)
+  
+  return(worldPop[worldPop$Time == 2021 & 
+                    worldPop$PopDensity > median(worldPop$PopDensity) &
+                    worldPop$Variant == "Medium",
+                   "Location"])
+}
+```
+
+Working with big data almost always involves subsetting the dataset. You only want the parts that you're interested in, and it's kind of like eating a watermelon. When you eat a watermelon, you don't eat the rind and you don't eat the seeds. All you want is the delicious red melon. Essentially, you are subsetting that watermelon to the only parts you're interested in, and that's what we've done with this world population dataset. I ask you to find the world population data for countries with population densities greater than the median density for the year 2021, and told you that you could use the medium variant. Let's take a look at that dataset first of all before we go any further, and you'll see that we have several rows, or observations, and lots of columns, also called variables. The time variable or column is the year that that particular observation was made. You can see Variant where it says Medium, and there's several different values for that. You'll see columns for population male, population female, and population total. All we're really interested in is the population density. Let's look at the code that I wrote in order to solve this particular challenge. It's a function called high pop density, and the first thing that I've done is import the world population file passed to me as part of the function. I put that into a variable called worldPop. Now I've already done that so that we can play with this example. In line 5, I combine a couple of commands. Let's break them out. Starting with the contents of the return function, you'll see that I take the database called worldPop, which you'll see from line 3 is the contents of the CSV file. I'm using subsetting and an ampersand symbol. The ampersand provides us with a logical and operator. What I'm saying here is worldPop column Time = 2021. And if I go ahead and run that, what I'll receive is a table with false or true. It's true if the time variable is equal to 2021. If it's not equal to 2021, then I'll receive false. It's a logical, so I can use that as an argument to the logical and symbol at the end of line 5. Next, in line 6, you can see that I'm taking population density and checking for the median. I'm actually comparing to see is it greater than the median of the world population population density column. And when I run that, you'll again see I receive true and false, not the actual values, they're logical values that I can again use as an argument to a logical construct. In line 7, I state that I only want to use rows where the variant is equal to medium. Now, this might be a good place to take a quick look at the database. What I'll receive back from that particular line is only variants that are equal to medium. So let's go further on down here. You'll notice that variant contains things other than medium. Now, as a side note, we can check to see what it contains using the simple command unique from worldPop$Variant. This provides us with all of the values that are in the variant column. You can see medium, high, low, constant fertility, and other values. We're only interested in the rows where variant is equal to medium. And if we go back to our code, that's what line 7 does. So worldPopTime, worldPopDensity, worldPopVariant are all conditions that we're selecting a row based on. All I need back from that particular row is the location column. Everything before this particular comma will select the rows. Anything after the comma will select columns. So to put this into a narrative, what I've said in line 5 is return data from the worldPop dataset. I only am interested in rows where the time is greater than 2021 and the population density is greater than the medium world population density and the variant is equal to medium. Only provide me with location. And if I run all of that, you'll see that I receive a list of locations. I can be confident that the time was 2021, the density was greater than the median density, and the variant was medium. You'll notice that I didn't have to use any flow control statements, such as switches or if then. This is one of the unique features of R, being able to subset databases without having to step through each line.
+
+
+#### 1-2: CC: JOIN THREE DATASETS
+
+# HERE -- 0:00!
+
+**Join three datasets**
+
+Data scientists spend about 80% of their time cleaning and preparing data. Teach has also heard that data scientists spend an additional 10% of their time complaining about cleaning and preparing data. So the more proficient one is at cleaning data, the better data scientist one'll be.
+
+**Your task**
+
+In this challenge, one is provided with three data.frames from two different survey companies. The first two data sets are from Acme Data. The third set that one'll obtain is form Star Research. They combined demographic and survey data but used different column headers than those used by Acme:
+
+* `AcmeData_Demographic` and `AcmeData_Survey`: For privacy concerns, Acme separated demographic information from the survey results.
+
+* `StarResearch`: Combined demographic and survey data, but with different column headers than those used by Acme.
+
+Combine all three of these data frames. Then, for each house color, identify the individual with the highest income. Return this as a data.frame in the following format:
+
+```
+firstName Income houseColor
+Hallie 50563.2 Blue
+Natavia 68595.0 Gray
+Jalal 10654.3 Red
+```
+
+**Parameters**
+None
+
+**Result**: `data.frame`: a table showing the individual with the maximum income for each house color.
+
+Complete the following function:
+
+```{r}
+# Function to merge 3 data.frames and report
+mergeAndReport <- function() {
+  
+  
+}
+
+
+# This is how your code will be called.
+# You can edit this code to try different testing cases.
+
+# result <- mergeAndReport()
+
+# Get all objects in the environment
+all_objects <- ls()
+
+# Filter only data.frames
+data_frames <- all_objects[sapply(all_objects, function(x) is.data.frame(get(x)))]
+
+# Get column names for each data.frame
+column_names_list <- lapply(data_frames, function(df_name) {
+  colnames(get(df_name))
+})
+
+# Assign names to the list for clarity
+names(column_names_list) <- data_frames
+
+# View the result
+column_names_list
+
+AcmeData_Demographic[1:10, ]
+AcmeData_Survey[1:10, ]
+StarResearch[1:10, ]
+
+
+```
+
+
+#### 1-2: 
+
+
+

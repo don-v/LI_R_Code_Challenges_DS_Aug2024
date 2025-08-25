@@ -1,0 +1,68 @@
+---
+title: "R Notebook"
+output: html_notebook
+---
+
+This is an [R Markdown](http://rmarkdown.rstudio.com) Notebook. When you execute code within the notebook, the results appear beneath the code. 
+
+Try executing this chunk by clicking the *Run* button within the chunk or by placing your cursor inside it and pressing *Ctrl+Shift+Enter*. 
+
+```{r, include=FALSE, results='hide'}
+plot(cars)
+```
+
+Add a new chunk by clicking the *Insert Chunk* button on the toolbar or by pressing *Ctrl+Alt+I*.
+
+When you save the notebook, an HTML file containing the code and output will be saved alongside it (click the *Preview* button or press *Ctrl+Shift+K* to preview the HTML file).
+
+The preview shows you a rendered HTML copy of the contents of the editor. Consequently, unlike *Knit*, *Preview* does not run any R code chunks. Instead, the output of the chunk when it was last run in the editor is displayed.
+
+[R markdown reference](https://bookdown.org/yihui/rmarkdown/)
+
+# GETTING STARTED WITH R FOR DATA SCIENCE
+
+## CTI
+08/24/2025: STARTED C00!
+08/24/2025: FINISHED C00!
+
+## R CODE CHALLENGES: DATA SCIENCE
+
+Install packages as needed
+
+```{r, include=FALSE, results='hide'}
+# INSTALL AND LOAD PACKAGES ################################
+
+# Install pacman ("package manager") if needed
+if (!require("pacman")) install.packages("pacman")
+
+# pacman must already be installed; then load contributed
+# packages (including pacman) with pacman
+pacman::p_load(magrittr, pacman, rio, tidyverse, lubridate, stringr)
+# magrittr: for pipes
+# pacman: for loading/unloading packages
+# rio: for importing data
+# tidyverse: for so many reasons
+```
+
+
+Load "datasets" package.
+
+```{r}
+library(datasets)
+```
+
+Get a list of available datasets.
+
+```{r}
+library(help = "datasets")  # Get list of datasets
+```
+
+### 0: INTRODUCTION
+
+#### 0-1: Practice with R programming
+
+Hello, and welcome to R Code Challenges for Data Science. In this course, we'll explore creative and efficient ways to use R to solve a range of problems. I'll describe some of the unique aspects of working with this language, and show you some tips on how to make your code run faster and be more reliable, as well as pointers on making it more readable. My name is Mark Niemann-Ross, and I'm excited to show you my solutions for these challenges. So, let's get started with R Code Challenges: Data Science.
+
+#### 0-2: CoderPad
+
+This course provides you with the CoderPad development environment. When you open CoderPad, you'll see four panes. On the top left, you'll see a list of parameters and functions, and a description of the challenge. Parameters are values that you'll need to pass into the function. The result is also described. Take note that the type of the result is important. In this case, notice that the result must be a named vector, versus just a standard vector. Each challenge includes one or more examples. They show different parameter values and what results would be returned for each test case. Create your answer in the top right panel. There are comments in the starting code showing where to put your solution. When you click Test my code, you'll see a message indicating whether your code returned a correct result. The showExpectedResult, showHints and showPackages will help you debug your solutions. If they're false, turn them to true to showHints, expectedResults, or showPackages. The showPackages variable will list all of the R packages installed and available for your use. The code editor in the lower right corner shows how your solution is used. You can change that code to test different cases. Regardless of whether your answer is successful, you'll see messages in the console output in the lower left-hand corner. If any messages are too long to fit in that area, you can scroll sideways to see all of the text. When you finished each code challenge, press Submit and return to the course's table of contents. Then click the next video to see my solution.
