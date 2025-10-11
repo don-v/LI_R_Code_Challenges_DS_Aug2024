@@ -22,8 +22,7 @@ The preview shows you a rendered HTML copy of the contents of the editor. Conseq
 # GETTING STARTED WITH R FOR DATA SCIENCE
 
 ## CTI
-08/24/2025: STARTED C01!
-08/24/2025: at 1-2: CC join 3 ds!
+10/10/2025: at 2-2 -- 0:00!
 
 ## R CODE CHALLENGES: DATA SCIENCE
 
@@ -61,48 +60,170 @@ library(help = "datasets")  # Get list of datasets
 
 #### 2-1: CC: FIZZ BUZZ
 
+'FizzBuzz' is a game with simple rules but which are difficult to follwo. A group of friends stand in a circle.
 
-**YOUR TASK**: 
+* The first person starts by saying the number "one" out loud.
+* The person to their right then say "two."
+* The next person in the circle say "FIZZ" instead of "three" (because "three" is a multiple of "three"), and the direction reverses.
+* Now the person next to the leader says "four."
+* The lader says "BUZZ" instead of five (because "five" is a multiple of "give") and the direction gain reverses.
+* "FIZZ." (because "six" is a multiple of "three")
+* "Seven."
+* "Egith."
+* "FIZZ." (because 9 is a multiple of three)
+* "Buzz." (because 10 is a multiple of five)
+* "11."
+* "FIZZ" (because 12 is a multiple of three)
+* "13."
+* "14."
+* "FIZZ BUZZ." (because 15 is a multiple of three AND five)
+
+Saying the wrong thing or hesitating for too long boots you out of the circle and the count resumes to "one."
+
+**YOUR TASK**: Return a named vector with numbers from 1 to 100, substituting "Fizz" and "Buzz" in the proper places. Think lik n R programmer; one will no need, or should not use the flow control functions `if()`, `for()`, `while()`, `switch()` or any other flow control function.
 
 **PARAMETERS**: 
+`fizz`: Normally "3," but can be changed for a different result.
+`buzz`: Normally "5," but can be changed for a different result.
 
-**RESULT**: 
+**RESULT**: 'named vector': The numbers from 1 to 100, showing the proper way to play the game
 
 **EXAMPLE 1**: 
+Input: fizbuzz(fizz=3, buzz=5)
+Result: A named vector: 
+1: "1", 2: "2", 3: "fizz", 4: "4", 5: "buzz", 6: "6", 7: "7", 8: "8", 9: "fizz", 10: "buzz", 11: "11", 12: "fizz", 13: "13", 14: "14", 15: "fizzbuzz", ...
 
 **EXAMPLE 2**: 
-
+Input: fizbuzz(fizz=7, buzz=11)
+Result: A named vector: 
+1: "1", 2: "2", 3: "3", 4: "4", 5: "5", 6: "6", 7: "fizz", 8: "8", 9: "9", 10: "10", 11: "buzz", 12: "12", 13: "13", 14: "fizz", 15: "15", ...
 
 
 CODE PREPARATION:
 
 ```{r}
+# Variables to control whether to show the expected result and/or hints
+showExpectedResult <- FALSE
+showHints <- FALSE
+showPackages <- FALSE
+
+# Function to find the largest number in a vector
+fizzBuzz <- function(fizz, buzz) {
+  # Replace the next line with the appropriate code
+  0
+}
 ```
 
 
 TEST CODE:
 
 ```{r}
+# This is how your code will be called.
+# You can edit this code to try different testing cases.
+
+fizz <- 3
+buzz <- 5
+result <- fizzBuzz(fizz, buzz)
 ```
 
 
 MYSOLUTION:
 
 ```{r}
+# Here’s a clean, **base R** solution that avoids all explicit flow-control structures (`if`, `for`, `while`, etc.) by using **vectorized operations** and **logical indexing** — just as an R programmer should:
+
+fizzBuzz <- function(fizz = 3, buzz = 5) {
+  x <- 1:100
+  
+  # Start with character versions of numbers
+  y <- as.character(x)
+  
+  # Replace multiples of fizz with "fizz"
+  y[!(x %% fizz)] <- "fizz"
+  
+  # Replace multiples of buzz with "buzz"
+  y[!(x %% buzz)] <- "buzz"
+  
+  # Replace multiples of both fizz and buzz with "fizzbuzz"
+  y[!(x %% fizz) & !(x %% buzz)] <- "fizzbuzz"
+  
+  # Name the vector with the original numbers
+  names(y) <- x
+  
+  return(y)
+}
+```
+
+✅ **Explanation:**
+
+* `x <- 1:100` defines the sequence.
+* `!(x %% fizz)` is `TRUE` for numbers divisible by `fizz` (since remainder = 0).
+* Logical indexing replaces the correct entries directly.
+* No loops or `if()` are used — it’s fully vectorized.
+* The result is a **named character vector** where the names are the numbers `1:100`.
+
+---
+
+**Example runs:**
+
+```{r}
+fizzBuzz(3, 5)[1:20]
+
+# Result:
+#    1    2    3    4    5    6    7    8    9   10   11   12   13   14   15   16   17   18   19   20 
+#  "1"  "2" "fizz"  "4" "buzz"  "6"  "7"  "8" "fizz" "buzz" "11" "fizz" "13" "14" "fizzbuzz" "16" "17" "fizz" "19" "buzz"
+```
+
+
+
+
+and
+
+```{r}
+fizzBuzz(7, 11)[1:25]
+
+# Result:
+#    1    2    3    4    5    6    7    8    9   10   11   12   13   14   15   16   17   18   19   20   21   22   23   24   25 
+#  "1"  "2"  "3"  "4"  "5"  "6" "fizz"  "8"  "9" "10" "buzz" "12" "13" "fizz" "15" "16" "17" "18" "19" "20" "fizz" "buzz" "23" "24" "25"
+
 ```
 
 
 #### 2-1: SOLUTION: FIZZ BUZZ
 
 ```{r}
+fizzBuzz <- function(fizz, buzz) {
+  numbers <-  1:100
+  # ...because vectors can't mix types, and "fizz" is a character
+  fizzBuzzVector <-  as.character(numbers)
+  names(fizzBuzzVector) <- numbers
+  
+  # fizz
+  whichFizz <- (numbers %% fizz) == 0
+  fizzBuzzVector[whichFizz] <- "fizz"
+  
+  # buzz
+  whichBuzz <- (numbers %% buzz) == 0
+  fizzBuzzVector[whichBuzz] <- "buzz"
+  
+  # fizzBuzz
+  fizzBuzz <- fizz*buzz
+  whichFB <- (numbers %% fizzBuzz) == 0
+  fizzBuzzVector[whichFB] <- "fizzbuzz"
+  
+  return(fizzBuzzVector)
+}
 ```
 
+Solution: Fizz buzz
 
+Now fizzBuzz may seem like a kid's game, but it's actually a really good demonstration of how R approaches large sets of numbers. We often call them vectors. With R, you don't need to use any flow control statements. You don't need to use for or if or while, you can do all of this manipulation just simply using vectors. Let's demonstrate how I solve this problem. In line eight, I create a function called fizzBuzz. I'm going to go ahead and define that, and then in line 31, I call that function with fizz equal to two and buzz equal to seven. What that produces for us is a named vector, and by named I mean that each value in the vector has a name. In this case, it's one or two or three or four. And it has a value. It's kind of like key value pairs. So item number one has the character value of one, item number two has a character value of fizz and so on. Let's step through each line in the function that I created and examine how I solve this problem. We'll start in line nine where I create a vector called numbers and I fill it with numbers from one to 100. Now if you take a quick look at numbers, let's go ahead and do that down here in the console, and then open this up a bit, you'll see that I have a vector of just simple one through 100. This is not a named vector. It's just a simple vector. The next thing I do is change it to characters. Now you might ask, why am I changing this from an integer vector to a character vector? That's because vectors can only have one type of value. Right now, it has an integer type, but the words fizz and buzz happen to be character types. Well, you can't mix character and integer in one vector. You can only have one type of value. Since I need fizz and buzz, I convert the entire vector to a character vector. In line 12, I name each element in that fizzBuzzVector with a number. Now, when I go ahead and hit 12, you'll see that I change the names to numbers, and if I open up that console and then list fizzBuzzVector, you'll see that each element now has a numbered value and a character value. The one which is actually a number is the name of the element. The character one, "1" is the value. It's a name value pair. We'll go back to the code here. In line 14, 15 and 16, I'm going to identify which values in our named vector are equal to or divisible by the value that's been passed in through fizz. Now, you'll notice that I've already defined a buzz and a fizz, buzz as five and fizz as three. Normally, when you call the function, fizz and buzz are passed in as parameters. I'm in line 15 and I hit command return on my Macintosh, which is the same as running that line, whichFizz now becomes a vector filled with true and false. The true and false results from identifying each value in the numbers vector and modulo it with fizz. Modulo gives us the remainder of any division. If the remainder is zero, then that value happens to be divisible by the other number. So in this case, anywhere that numbers modulo fizz equals zero is divisible by fizz. If we take a look at whichFizz, let's do that down here in the console, you'll see that I have false, false, true. Well, the third value of numbers happens to be three, and fizz is equal to three, which is divisible by each other. So I get a value of zero, and I mark that as true. In line 16, I go into fizzBuzzVector, which is the character version of numbers, and I use the whichFizz vector to identify which elements should be equal to fizz. When I run line 16, we'll see that fizzBuzzVector changes. And now instead of true false, I have one, two, fizz. Going back to the code, in line 18, I repeat this, but I use the value of buzz. So line 19 identifies which values of numbers is modulo buzz equal to zero, and then I use that mask to put in the word buzz anywhere it's true. The third and final task I need to accomplish is to identify fizzBuzz, which is multiples of fizz and buzz. So in line 23, I create a value called fizzBuzz, which is just simply multiplying fizz by buzz. And then in line 24, I repeat the previous two steps, which is to identify which values of numbers is modulo by fizzBuzz, and then use that true false mask to identify fizzBuzz. Now, if I open up the console again and look for fizzBuzzVector, you'll see that I have a complete set of named values and the values reflect the fizzBuzz game. Again, the important part about this challenge is being able to use R in a way that R was intended to be used. Use vector math any time you think about possibly stepping through a large set of numbers, such as a vector or a data frame.
 
 
 
 #### 2-2: CC: CREATE A RANDOM DOOR CODE
 
+# HERE -- 0:00!
 
 **YOUR TASK**: 
 
