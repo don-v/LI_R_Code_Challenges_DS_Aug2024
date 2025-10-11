@@ -554,3 +554,114 @@ is.palindrome <- function(testThisWord) {
 }
 ```
 
+#### 1-4: CC: CREATE A PASSWORD VALIDATOR
+
+If you or a friend are using insecure passwords, you're placing your home and business in jeopardy. So it's really important to help everyone choose good passwords.
+
+For this challenge, we'll define a secure password in this way:
+
+* More than 10 characters: `length`
+* At least one lower case letter: `lowercase`
+* At least one uppercase letter: `uppercase`
+* At least one number: `number`
+* And at east one punctuation character: `punctuation`
+
+**YOUR TASK**: Return  named vector indicating which tests a password psses or fails
+
+**PARAMETERS**: A sring containing a possible password
+
+**RESULT**: `passwordTestResults`: a named vector with a logical `TRUE` or `FALSE` value showing the result of each password test.
+
+**EXAMPLE 1**: 
+Input: `"abc123"`
+Result: 'length': `FALSE`, 'lowercase': `TRUE`, 'uppercase`: `FALSE`, number: `TRUE`, 'punctuation': `FALSE`
+
+**EXAMPLE 2**: 
+Input: `"aB3- cat horse"`
+Result: 'length': `TRUE`, 'lowercase': `TRUE`, 'uppercase`: `TRUE`, number: `TRUE`, 'punctuation': `TRUE`
+
+HINT: [this link](https://www.linkedin.com/learning/r-for-data-science-lunch-break-lessons/r-data-types-array)
+
+CODE PREPARATION:
+
+```{r}
+# Variables to control whether to show the expected result and/or hints
+showExpectedResult <- FALSE
+showHints <- FALSE
+showPackages <- FALSE
+
+diagnosePassword <- function(aPassword) {
+  return( )
+}
+```
+
+
+TEST CODE:
+
+```{r}
+# This is how your code will be called.
+aPassword <- "mypassword"
+result <- diagnosePassword(aPassword)
+```
+
+
+MYSOLUTION:
+
+```{r}
+# Here’s the completed R function that returns a **named logical vector** showing which password rules are satisfied:
+
+
+diagnosePassword <- function(aPassword) {
+  passwordTestResults <- c(
+    length = nchar(aPassword) > 10,
+    lowercase = grepl("[a-z]", aPassword),
+    uppercase = grepl("[A-Z]", aPassword),
+    number = grepl("[0-9]", aPassword),
+    punctuation = grepl("[[:punct:]]", aPassword)
+  )
+  return(passwordTestResults)
+}
+```
+
+### ✅ **Explanation**
+
+* `nchar(aPassword) > 10` → checks that the password length exceeds 10 characters
+* `grepl("[a-z]", aPassword)` → checks for at least one lowercase letter
+* `grepl("[A-Z]", aPassword)` → checks for at least one uppercase letter
+* `grepl("[0-9]", aPassword)` → checks for at least one digit
+* `grepl("[[:punct:]]", aPassword)` → checks for at least one punctuation character
+
+### 🔍 **Examples**
+
+#### E1:
+
+```{r}
+diagnosePassword("abc123")
+#   length lowercase uppercase number punctuation 
+#     FALSE      TRUE     FALSE     TRUE       FALSE 
+```
+
+#### E2:
+
+```{r}
+diagnosePassword("aB3- cat horse")
+#   length lowercase uppercase number punctuation 
+#      TRUE      TRUE      TRUE     TRUE        TRUE 
+
+```
+
+
+#### 1-4: SOLUTION: CREATE A PASSWORD VALIDATOR
+
+```{r}
+diagnosePassword <- function(aPassword) {
+  return(c(length = nchar(aPassword) > 10,
+           lowercase = grepl(pattern = "[[:lower:]]", x = aPassword),
+           uppercase = grepl(pattern = "[[:upper:]]", x = aPassword),
+           number = grepl(pattern = "[[:digit:]]", x = aPassword),
+           punctuation = grepl(pattern = "[[:punct:]]", x = aPassword)
+           ))
+}
+```
+
+
