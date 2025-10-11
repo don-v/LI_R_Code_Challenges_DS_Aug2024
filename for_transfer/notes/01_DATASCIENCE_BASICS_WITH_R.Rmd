@@ -160,16 +160,22 @@ None
 Complete the following function:
 
 
-
-
-
 ```{r}
+# Variables to control whether to show the expected result and/or hints
+showExpectedResult <- TRUE
+showHints <- TRUE
+showPackages <- TRUE
+
+# this line is necessary to load the data.frames
+load(file = "/tmp/deps/RCodeChallenge.rda")
+
 # Function to merge 3 data.frames and report
 mergeAndReport <- function() {
-  
+  # Replace the next line with the appropriate code
   
 }
 
+# test code to figure out information about data sets:
 
 # This is how your code will be called.
 # You can edit this code to try different testing cases.
@@ -201,7 +207,179 @@ StarResearch[1:10, ]
 ```
 
 
+output from the code above:
+
+```{r}
+# $AcmeData_Demographic
+# [1] "firstName" "surveyID" 
+# 
+# $AcmeData_Survey
+# [1] "surveyID"   "Income"     "houseColor" "Age"       
+# 
+# $StarResearch
+# [1] "Respondent" "Identifier" "Income"     "House"      "age"       
+# 
+# $worldPop
+#  [1] "LocID"      "Location"   "VarID"      "Variant"    "Time"      
+#  [6] "MidPeriod"  "PopMale"    "PopFemale"  "PopTotal"   "PopDensity"
+# 
+# $worldPopSubSet
+# [1] "Location"   "PopTotal"   "PopDensity"
+# 
+#      firstName         surveyID
+# 7636     Aamir  I7ZMm,|^*`<{(9r
+# 7314     Aaren KP[W`DU0-Ba\\~."
+# 4949    Aarika ^BV]W=wD%*d_\\NI
+# 57       Aaron CfK~N&qO3DZtJ\\p
+# 4716    Aarron  $ 4=eT)!J'gO,^z
+# 5826   Abagail          cxfcnmt
+# 8514     Abbas  3z(F2kpPGEoD:$)
+# 6002      Abbe          blessed
+# 1064     Abbey  0BK@thbz[aw^+v"
+# 4141      Abbi  b2hLSU"IEo`Dm(!
+#            surveyID   Income houseColor Age
+# 1   ?>l6r)[bBzxX~eD 177333.8     Yellow  50
+# 2   {,i:dF-Um+1EJHC  64222.0     Violet  39
+# 3   +hwK%*C&r<D)OA>  54767.0      Green  74
+# 4   ,pR^:@r)`I(1D<{  65762.0        Red  43
+# 5   3U)k@Fb!8Z+C]QI  69244.0       Gray  36
+# 6   G^];V(.dAYJEmj8  62293.0     Violet  45
+# 7  4frSA_{1e0wD\\yW  64095.0       Gray  36
+# 8   N/(&|Ugoy2B"We5  43995.0     Orange  41
+# 9   B1i^2/`u,=IN6'Y  81770.0        Red  41
+# 10  <w;Lz(jix*RvnEo  56271.2       Blue  60
+#      Respondent       Identifier   Income  House age
+# 9001      Ahren  @_/63q}hFc)UdC1  69428.0 Violet  43
+# 9002   Agostino  ^d5+ cjg*xFVK3l 145025.3 Yellow  41
+# 9003      Adric  HYN;yT2zg<eq|!r  74131.0    Red  45
+# 9004    Abimael  Wb.d3!<?6eC^Em;  50481.0   Gray  71
+# 9005      Abeer  O%:X}Ci<U$#bg[2  43529.6   Blue  28
+# 9006     Zoltan  BM>Z07zaOfL.|4n 138391.9 Yellow  40
+# 9007    Zedrick MXzeJNym [i\\'Av  69020.0   Blue  55
+# 9008        Zan  D=3:zb6>lKp;Sw*  55221.0 Violet  48
+# 9009       Zana   n?Gs$N4(^H]Km# 135151.7 Yellow  40
+# 9010      Zaira  l.bor6[fH>^AZ/"  96764.0    Red  35
+# Incorrect. Revisit the question.
+# [1] "Expected result:  c(\"Emeline\", \"Sam\", \"Tiesha\", \"Magalie\", \"Vander\", \"Marlee\", \"Keenan\")"
+# [2] "Expected result:  c(98950.4, 112174, 106467, 111647, 113317, 114838, 209798.7)"                        
+# [3] "Expected result:  c(\"Blue\", \"Gray\", \"Green\", \"Orange\", \"Red\", \"Violet\", \"Yellow\")"       
+# [1] "merge() will be useful."
+#   [1] "assertthat"   "base"         "boot"         "brio"         "callr"       
+#   [6] "caret"        "class"        "cli"          "cluster"      "codetools"   
+#  [11] "colorspace"   "compiler"     "cpp11"        "crayon"       "data.table"  
+#  [16] "datasets"     "desc"         "diffobj"      "digest"       "dplyr"       
+#  [21] "ellipsis"     "evaluate"     "fansi"        "farver"       "foreach"     
+#  [26] "foreign"      "future"       "future.apply" "generics"     "ggplot2"     
+#  [31] "globals"      "glue"         "gower"        "graphics"     "grDevices"   
+#  [36] "grid"         "gtable"       "ipred"        "isoband"      "ISOcodes"    
+#  [41] "iterators"    "jsonlite"     "KernSmooth"   "labeling"     "lattice"     
+#  [46] "lava"         "lifecycle"    "listenv"      "lubridate"    "magrittr"    
+#  [51] "MASS"         "Matrix"       "methods"      "mgcv"         "ModelMetrics"
+#  [56] "munsell"      "nlme"         "nnet"         "numDeriv"     "parallel"    
+#  [61] "parallelly"   "pillar"       "pkgconfig"    "pkgload"      "plyr"        
+#  [66] "praise"       "pROC"         "processx"     "prodlim"      "progressr"   
+#  [71] "ps"           "purrr"        "R6"           "RColorBrewer" "Rcpp"        
+#  [76] "recipes"      "rematch2"     "reshape2"     "rlang"        "rpart"       
+#  [81] "rprojroot"    "rstudioapi"   "scales"       "spatial"      "splines"     
+#  [86] "SQUAREM"      "stats"        "stats4"       "stopwords"    "stringi"     
+#  [91] "stringr"      "survival"     "tcltk"        "testthat"     "tibble"      
+#  [96] "tidyr"        "tidyselect"   "timeDate"     "tools"        "utf8"        
+# [101] "utils"        "vctrs"        "viridisLite"  "waldo"        "withr"    
+
+```
+
+My solutions:
+
+```{r}
+
+# base R version of `mergeAndReport`:
+
+mergeAndReport <- function(AcmeData_Demographic, AcmeData_Survey, StarResearch) {
+  # Step 1: Merge AcmeData_Demographic and AcmeData_Survey
+  merged_Acme <- merge(AcmeData_Demographic, AcmeData_Survey, by = "surveyID", all = TRUE)
+  
+  # Step 2: Rename StarResearch columns to match Acme structure
+  names(StarResearch) <- c("firstName", "surveyID", "Income", "houseColor", "Age")
+  
+  # Step 3: Concatenate the two datasets
+  combined_data <- rbind(merged_Acme, StarResearch)
+  
+  # Step 4: Identify individual with highest Income per houseColor
+  combined_data <- combined_data[order(combined_data$houseColor, -combined_data$Income), ]
+  
+  # Keep only the first row per houseColor (highest income)
+  top_income <- combined_data[!duplicated(combined_data$houseColor), c("firstName", "Income", "houseColor")]
+  
+  # Step 5: Sort by houseColor and return explicitly
+  result <- top_income[order(top_income$houseColor), ]
+  return(result)
+}
+
+
+# tidyverse version of `mergeAndReport`:
+
+library(dplyr)
+
+mergeAndReport <- function(AcmeData_Demographic, AcmeData_Survey, StarResearch) {
+  # Step 1: Merge Acme data
+  merged_Acme <- AcmeData_Demographic %>%
+    left_join(AcmeData_Survey, by = "surveyID")
+  
+  # Step 2: Rename StarResearch columns
+  StarResearch_renamed <- StarResearch %>%
+    rename(
+      firstName  = Respondent,
+      surveyID   = Identifier,
+      Income     = Income,
+      houseColor = House,
+      Age        = age
+    )
+  
+  # Step 3: Combine both datasets
+  combined_data <- bind_rows(merged_Acme, StarResearch_renamed)
+  
+  # Step 4: Find person with highest Income per houseColor
+  top_income <- combined_data %>%
+    group_by(houseColor) %>%
+    slice_max(order_by = Income, n = 1, with_ties = FALSE) %>%
+    ungroup() %>%
+    select(firstName, Income, houseColor)
+  
+  # Step 5: Return final summary
+  return(top_income)
+}
+
+```
+
+
 #### 1-2: SOLUTION: JOIN THREE DATASETS
+
+```{r}
+load(file="/tmp/depts/RCodeChallenge.rda")
+
+mergeAndReport <- function() {
+  # combine Acme Data
+  acmeData <- merge(x = AcmeData_Demographic,
+                    y = AcmeData_Survey,
+                    by = "surveyID")
+  
+  # map Star Research columns to acmeData
+  names(StarResearch) <- c("firstName", "surveyID", "Income", "houseColor", "Age")
+  StarResearch <- StarResearch[ ,names(acmeData)]
+  
+  # combine Acme & Star
+  allTheData <- rbind(acmeData, StarResearch)
+  
+  mydf <- by(allTheData,
+             INDICES = allTheData$houseColor,
+             FUN = function(x) {
+               x[ x$Income == max(x$Income), c("firstName", "Income", "houseColor")]
+             },
+             simplify = TRUE)
+  
+  mydf <- data.frame(do.call("rbind", mydf))
+}
+```
 
 
 
