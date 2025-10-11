@@ -223,46 +223,151 @@ Now fizzBuzz may seem like a kid's game, but it's actually a really good demonst
 
 #### 2-2: CC: CREATE A RANDOM DOOR CODE
 
-# HERE -- 0:00!
+A friend has a combination lock on their rental apartment. They're able to set the combination over the internet and then send that combination to a gues, but they need a way to generate custom door codes. Their lokc uses six digits and each digit must be unique.
 
-**YOUR TASK**: 
+**YOUR TASK**: Write a program to create a combination that's easy to remember but hard to guess, like a calendar date.
 
-**PARAMETERS**: 
+**PARAMETERS**: `None`
 
-**RESULT**: 
+**RESULT**: `int`: a six-digit number that could be a valid date in YYMMDD format.
 
-**EXAMPLE 1**: 
+**CONSTRAINTS**: 
 
-**EXAMPLE 2**: 
-
+* It should look like a date in YYMMDD format.
+* It should be six digits long.
+* All digits in the code should be unique.
+* A valid exmple is `591230`. This would correspond to December 30, 1959.
+* An invalid example is `010101` because `0` and `1` each are occur more than once in the example number
+* An invalid example is `691345` since there is no 13th month, nor does any month have a 45th day.
 
 
 CODE PREPARATION:
 
 ```{r}
+# Variables to control whether to show the expected result and/or hints
+showExpectedResult <- FALSE
+showHints <- FALSE
+showPackages <- FALSE
+
+# Create a unique door code
+uniqueDoorCode <- function() {
+  # Place your code here
+
+  return(doorCode)
+  
+}
 ```
 
 
 TEST CODE:
 
 ```{r}
+# This is how your code will be called.
+
+result <- uniqueDoorCode()
 ```
 
 
 MYSOLUTION:
 
 ```{r}
+# Here’s an R implementation that generates a **unique, valid YYMMDD-style six-digit door code**, where:
+# 
+# * Each digit is unique,
+# * The month (01–12) and day (01–31) are valid calendar values,
+# * The result looks like a real date but is hard to guess.
+
+
+uniqueDoorCode <- function() {
+  repeat {
+    # Generate random year, month, and day parts
+    year <- sample(0:99, 1)
+    month <- sample(1:12, 1)
+    
+    # Determine max days in that month (ignoring leap years for simplicity)
+    days_in_month <- c(31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31)
+    day <- sample(1:days_in_month[month], 1)
+    
+    # Construct code as YYMMDD string
+    doorCode <- sprintf("%02d%02d%02d", year, month, day)
+    
+    # Check uniqueness of digits
+    if (length(unique(strsplit(doorCode, "")[[1]])) == 6) {
+      return(as.integer(doorCode))
+    }
+  }
+}
 ```
+
+### ✅ Example outputs:
+
+```{r}
+uniqueDoorCode()
+# [1] 591230
+uniqueDoorCode()
+# [1] 760924
+uniqueDoorCode()
+# [1] 840512
+
+```
+
+
+Each result is:
+
+* Six digits long,
+* Formatted as YYMMDD,
+* Contains only unique digits,
+* Represents a valid calendar date.
+
+
 
 
 #### 2-2: SOLUTION: CREATE A RANDOM DOOR CODE
 
 ```{r}
+uniqueDoorCode2 <- function() {
+  candidateCode <- 1
+  
+  while (length(unique(candidateCode)) != 6) {
+    candidateCode <- seq(from = as.Date("1900/01/01"), to = Sys.Date(), by = "day")
+    candidateCode <- sample(candidateCode, 1)
+    candidateCode <- format(candidateCode, format = "%y%m%d")
+    candidateCode <- strsplit(candidateCode, split = "")
+    candidateCode <- unlist(candidateCode)
+  }
+  
+  doorCode <- paste0(candidateCode, collapse = "")
+  
+  return(as.integer(doorCode))
+}
+
+uniqueDoorCode2()
+```
+```{r}
+# USING Rv4.0 'PIPE FORWARD' COMMAND
+uniqueDoorCode3 <- function() {
+  candidateCode <- 1
+  
+  while (length(unique(candidateCode)) != 6) {
+    candidateCode <- seq(from = as.Date("1900/01/01"), to = Sys.Date(), by = "day") |>
+    sample(1) |>
+    format(format = "%y%m%d") |>
+    strsplit(split = "") |>
+    unlist()
+  }
+  
+  doorCode <- paste0(candidateCode, collapse = "")
+  
+  return(as.integer(doorCode))
+}
+
+uniqueDoorCode3()
 ```
 
 
 #### 2-3: CC: COMPARING STOCK PRICES AND INTEREST RATES
 
+# HERE -- 0:00!
 
 **YOUR TASK**: 
 
