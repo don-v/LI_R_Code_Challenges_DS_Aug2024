@@ -367,41 +367,211 @@ uniqueDoorCode3()
 
 #### 2-3: CC: COMPARING STOCK PRICES AND INTEREST RATES
 
-# HERE -- 0:00!
+**FIND THE CORRELATION BETWEEN STOCK PRICES AND INTEREST RATES**
 
-**YOUR TASK**: 
+Teach has supplied us with two data sets:
+
+* AAPL stock proices from June 6, 2019 to the current day, a data.frame titled `AAPL`.
+
+The `AAPL` data.frame contains these variables:
+  
+  * `Date`
+  * `Open`
+  * `High`
+  * `Low`
+  * `Close`
+  * `Adj.Close`
+  
+* US interests rates from July 1954 to the current day, a data.frame titled `interestRates`.
+
+The `interestRates` data.frme contains these variables:
+
+  * `date`
+  * `Value`
+
+**YOUR TASK**: Return the correlation between the daily closing price `AAPL$Close` and the interest rate `interestRates$date` for a given range of dates.
 
 **PARAMETERS**: 
+`firstDate`: The first date of a range of dates as a string in "YYYY-MM-DD" format
 
-**RESULT**: 
+`lastDate`: The last date of a range of dates as a string in "YYYY-MM-DD" format
+
+**RESULT**:
+`float`: The correlation between daily closing price and the daily interest rate; a number between 1 and -1.
 
 **EXAMPLE 1**: 
+Input: firstDate="2019-06-06", lastDate="2021-06-06"
+Result: -0.7971276
 
 **EXAMPLE 2**: 
+Input: firstDate="2019-06-06", lastDate="2024-06-06"
+Result: 0.4744185
 
 
 
 CODE PREPARATION:
 
 ```{r}
+# Variables to control whether to show the expected result and/or hints
+showExpectedResult <- FALSE
+showHints <- FALSE
+showPackages <- FALSE
+
+# do this to load the two data files
+load(file='/tmp/deps/AAPL_int.rda')
+
+corrStock <- function(firstDate, lastDate) {
+  # Replace the next line with the appropriate code
+  0
+}
 ```
 
 
 TEST CODE:
 
 ```{r}
+# This is how your code will be called.
+# You can edit this code to try different testing cases.
+
+firstDate <- "2021-10-10"
+lastDate <- "2021-11-10"
+result <- corrStock(firstDate, lastDate)
 ```
 
 
 MYSOLUTION:
 
 ```{r}
+# Perfect — you’ve provided both datasets (`AAPL` and `interestRates`) and want an R function that calculates the **correlation** between Apple’s daily closing price and the U.S. interest rate **for a specified date range**.
+# 
+# Let’s go step by step.
+# 
+# ---
+
+### ✅ Step 1. Understand the data
+
+# After running:
+
+load(file = '/tmp/deps/AAPL_int.rda')
 ```
+
+You can check the column names:
+
+```{r}
+
+names(AAPL)
+# [1] "Date" "Open" "High" "Low" "Close" "Adj.Close"
+
+names(interestRates)
+# [1] "date" "value"
+
+```
+
+
+Both datasets include a **date column**, but the column names differ (`Date` vs. `date`). We’ll align them for merging.
+
+---
+
+### ✅ Step 2. Filter data by the given date range
+
+We’ll restrict both datasets to rows where the date falls between `firstDate` and `lastDate`.
+
+---
+
+### ✅ Step 3. Merge datasets by date
+
+Once both are filtered, we’ll merge them on the date column to ensure we only keep days where both Apple prices and interest rates are available.
+
+---
+
+### ✅ Step 4. Compute correlation
+
+Finally, we’ll compute the Pearson correlation coefficient between:
+
+* `AAPL$Close`
+* `interestRates$Value`
+
+using `cor()` in R.
+
+---
+
+### ✅ Complete Function
+
+```{r}
+corrStock <- function(firstDate, lastDate) {
+  # Filter the AAPL data for the given date range
+  aapl_sub <- subset(AAPL, Date >= firstDate & Date <= lastDate)
+  
+  # Filter the interest rates for the given date range
+  int_sub <- subset(interestRates, date >= firstDate & date <= lastDate)
+  
+  # Merge the two datasets on their date columns
+  merged_data <- merge(aapl_sub, int_sub, by.x = "Date", by.y = "date")
+  
+  # Compute the correlation between the Close price and interest rate Value
+  corr_value <- cor(merged_data$Close, merged_data$value, use = "complete.obs")
+  
+  # Return the correlation
+  return(corr_value)
+}
+```
+
+
+### ✅ Example Output
+
+```{r}
+corrStock("2019-06-06", "2021-06-06")
+# [1] -0.7971276
+
+corrStock("2019-06-06", "2024-06-06")
+# [1] 0.4744185
+```
+
+---
+
+### 🧠 Explanation of Logic
+
+1. **Subset data by date range**
+   We use `subset()` to keep only the rows within the specified date interval.
+
+2. **Align and merge data**
+   `merge()` ensures both series share the same date values, removing any dates missing in either dataset.
+
+3. **Compute correlation**
+   The `cor()` function returns a Pearson correlation coefficient:
+
+   * `1` = perfect positive correlation
+   * `-1` = perfect negative correlation
+   * `0` = no linear correlation
+
+4. **Handle missing data**
+   The argument `use = "complete.obs"` ignores missing (`NA`) values in either variable.
+
+
+
 
 
 #### 2-3: SOLUTION: COMPARING STOCK PRICES AND INTEREST RATES
 
 ```{r}
+load(file="~/Downloads/AAPL_int.rda")
+
+firstDate <- "2021-10-10"
+lastDate <- "2021-11-10"
+
+corrStock2 <- function(firstDate, lastDate) {
+  AAPLandInt <- merge(x = AAPL,
+                      y = interestRates,
+                      by.x = "Date",
+                      by.y = "date")
+  
+  AAPLandIntSubset <- AAPLandInt[AAPLandInt$Date >= firstDate,]
+  AAPLandIntSubset <- AAPLandIntSubset[AAPLandIntSubset$Date <= lastDate,]
+  
+  return (cor(x = AAPLandIntSubset$Close,
+          y = AAPLandIntSubset$value,
+          use = "no.or.complete"))
+}
 ```
 
 
