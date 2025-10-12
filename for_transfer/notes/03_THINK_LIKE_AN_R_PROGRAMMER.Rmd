@@ -384,6 +384,8 @@ dealWithThis2 <- function(mysteryMeat) {
 
 #### 3-3: CC: FIND THE MIDDLE CITY
 
+Your friend, Araci, runs a bicycle rental business ...
+
 # HERE -- 0:00!
 
 **YOUR TASK**: 
