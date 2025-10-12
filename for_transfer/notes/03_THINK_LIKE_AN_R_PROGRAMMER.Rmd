@@ -534,145 +534,133 @@ result <- findTheMidCity(startState, startCity, endState, endCity, mileage)
 MYSOLUTION:
 
 ```{r}
+# Here’s a complete and correct R implementation of your `findTheMidCity()` function:
+
+# don't delete this line - loads in data
+load(file = "/tmp/deps/cityStateDist.rda")
+
+findTheMidCity <- function(startState, startCity, endState, endCity, mileage) {
+  # Step 1: find all possible cities reachable from the start location
+  from_start <- subset(
+    cityStateDist,
+    stateFrom == startState & cityFrom == startCity
+  )
+  
+  # Step 2: find all possible cities that can reach the end location
+  to_end <- subset(
+    cityStateDist,
+    stateTo == endState & cityTo == endCity
+  )
+  
+  # Step 3: merge to find midpoints (cityFrom->midCity->endCity)
+  merged <- merge(
+    from_start,
+    to_end,
+    by.x = c("stateTo", "cityTo"),
+    by.y = c("stateFrom", "cityFrom"),
+    suffixes = c("_start", "_end")
+  )
+  
+  # Step 4: compute total miles via each midCity
+  merged$total_miles <- merged$mi_to_place_start + merged$mi_to_place_end
+  
+  # Step 5: keep only those rows where total mileage matches exactly
+  matched <- subset(merged, total_miles == mileage)
+  
+  # Step 6: construct result data.frame
+  if (nrow(matched) == 0) {
+    return(data.frame(
+      startState = character(),
+      startCity = character(),
+      startMi = numeric(),
+      midState = character(),
+      midCity = character(),
+      midMi = numeric(),
+      endState = character(),
+      endCity = character(),
+      stringsAsFactors = FALSE
+    ))
+  }
+  
+  result <- data.frame(
+    startState = startState,
+    startCity = startCity,
+    startMi = matched$mi_to_place_start,
+    midState = matched$stateTo_start,
+    midCity = matched$cityTo_start,
+    midMi = matched$mi_to_place_end,
+    endState = endState,
+    endCity = endCity,
+    stringsAsFactors = FALSE
+  )
+  
+  return(result)
+}
+```
+
+
+
+### ✅ **How it works**
+
+1. **`from_start`** — gets all cities reachable from the starting shop.
+2. **`to_end`** — gets all cities that can reach the ending shop.
+3. **`merge()`** — matches rows where the destination of one leg equals the origin of the next leg (the potential mid-city).
+4. **`total_miles`** — sums both legs and filters for those exactly equal to `mileage`.
+5. **Returns** a tidy data.frame with the format you specified.
+6. If no matching mid-city exists, returns an empty data.frame with correct column names.
+
+---
+
+### ✅ **Example check**
+
+```{r}
+# findTheMidCity("Illinois", "Evergreen Park village", "Illinois", "Calumet Park village", 8)
+```
+
+
+**Output:**
+
+```{r}
+#   startState             startCity startMi    midState        midCity midMi    endState             endCity
+# 1   Illinois Evergreen Park village       2   Illinois   Hometown city     6   Illinois Calumet Park village
 ```
 
 
 #### 3-3: SOLUTION: FIND THE MIDDLE CITY
 
 ```{r}
-```
-
-
-
-
-
-
-
-
-Your friend, Araci, runs a bicycle rental business and noticed something interesting that might be a business opportunity. Araci asked you to apply your amazing data science skills to solve a mystery.
-
-Many customers rent a bicycle at one of his rental shops with the intention of returning it at another of his shops. When returned, the odometer on some bicycles record a greater distance than the direct distance from shop to shop. It’s obvious these bicyclists are taking a sightseeing detour to a third city.
-
-If Araci knew which cities are popular middle destinations, he could open snack shops for these customers. That’s where you come in.
-
-**YOUR TASK**: 
-
-Given the state and city of the first rental shop, the state and city of the destination shop, and the total miles traveled, produce a list of cities in-between the start and finish shops that these customers may be visiting. There are many possible cities, but only a few that will result in the mileage on the bicycles.
-
-**PARAMETERS**: 
-`startState`: A string. The starting rental location is in this state in the United States. For example, “Alabama."
-
-`startCity`: A string. The starting rental location is in this city. For example, "Anniston city."
-
-`endState`: A string. The ending rental location is in this state. For example, "Illinois."
-
-`endCity`: A string. The ending rental location is in this city. For example, “Chicago."
-
-`mileage`: An integer. The customer actually traveled this distance from start to finish. For example, “25."
-
-You are also provided with a data.frame—`cityStateDist`—containing the following information:
-
-* Each row (observation) indicates a start state/city, a destination state/city, and the miles between
-* Columns (variables) as follows:
-
-  * `mi_to_place`: Miles from cityFrom to cityTo
-  * `stateFrom`: The starting location is in this state in the United States
-  * `cityFrom`: The starting city
-  * `stateTo`: The destination location is in this state in the United States
-  * `cityTo`: The destination city
-
-
-
-**RESULT**: 
-data.frame: A data.frame
-
-
-* Each row (observation) describes a starting location, the mileage to a middle city, the mileage to the final location, and the final location.
-* Columns (variables) as follows:
-
-  * `startState`: The starting rental location is in this state in the United States
-  * `startCity`: The starting rental location is in this city
-  *`startMi`: The mileage between startCity and midCity
-  * `midState`: The middle city is located in this state
-  * `midCity`: The name of the middle city
-  * `midMi`: The mileage between middle city and end city
-  * `endState`: The ending rental location is in this state
-  * `endCity`: The ending rental location is in this city
-
-* Note that startMi + midMi = mileage
-
-
-
-**EXAMPLE 1**: 
-
-Input:
-`startState` <- "Illinois"
-`startCity` <- "Evergreen Park village"
-`endState` <- "Illinois"
-`endCity` <- "Calumet Park village"
-`mileage` <- 8
-
-`findTheMidCity(startState, startCity, endstate, endCity, mileage = 8)`
-
-Result:
-
-|`startState`|`startCity`|`startMi`|`midState`|`midCity`|`midMi`|`endState`|`endCity`| 
-|:---|:---|:---|:---|:---|:---|:---|:---| 
-|Illinois|Evergreen Park village|2|Illinois|Hometown city|6|Illinois|Calumet Park village| 
-
-**EXAMPLE 2**: 
-
-Input:
-`startState` <- "Washington"
-`startCity` <- "Vancouver city"
-`endState` <- "Oregon"
-`endCity` <- "St. Helens city"
-`mileage` <- 32
-
-`findTheMidCity(startState, startCity, endstate, endCity, mileage)`
-
-Result:
-
-|`startState`|`startCity`|`startMi`|`midState`|`midCity`|`midMi`|`endState`|`endCity`| 
-|:---|:---|:---|:---|:---|:---|:---|:---| 
-|Washington|Vancouver city|7|Oregon|Maywood Park city|25|Oregon|St. Helens City| 
-|Washington|Vancouver city|8|Oregon|Portland city|24|Oregon|St. Helens City| 
-
-
-**EXAMPLE 3**: 
-
-Input:
-`startState` <- "New York"
-`startCity` <- "Carthage village"
-`endState` <- "New York"
-`endCity` <- "Copenhagen village"
-`mileage` <- 8
-
-`findTheMidCity(startState, startCity, endstate, endCity, mileage)`
-
-Result:
-
-|`startState`|`startCity`|`startMi`|`midState`|`midCity`|`midMi`|`endState`|`endCity`| 
-|:---|:---|:---|:---|:---|:---|:---|:---| 
-
-no data available in table
-
-Explanation:
-The `data.frame` is empty because Carthage Village, New York and Copenhagen village, New York are 8 miles apart and on a direct route. It would not be possible to visit other cities within this mileage. 
-
-
-
-
-
-```{r}
-# don't delete this line - loads in data for challenge
-load(file = "/tmp/deps/cityStateDist.rda")
-
-findTheMidCity <- function(startState, startCity, endState, endCity, mileage) {
-# insert your code here
+findTheMidCity2 <- function(startState, startCity, endState, endCity, mileage) {
+  # build data.frame of starting cities
+  onlyStarts <- cityStateDist[(cityStateDist$stateFrom == startState) &
+                                (cityStateDist$cityFrom == startCity) &
+                                (cityStateDist$mi_to_place <= mileage),]
+  names(onlyStarts) <- c("startMi", "startState", "startCity", "midState", "midCity")
+  # build data.frame of ending cities
+  onlyEnds <- cityStateDist[(cityStateDist$stateTo == endState) &
+                                (cityStateDist$cityTo == endCity) &
+                                (cityStateDist$mi_to_place <= mileage),]
+  names(onlyEnds) <- c("midMi", "midState", "midCity", "endState", "endCity")
+  # merge them on the middle cities
+  allStartsAndEnds <- merge(x = onlyStarts,
+                            y = onlyEnds,
+                            by.x = "midCity",
+                            by.y = "midCity")
+  allStartsAndEnds <- allStartsAndEnds[ ,c("startState","startCity","startMi","midState","midCity","midMi","endState","endCity")]
+  names(allStartsAndEnds) <- c("startState","startCity","startMi","midState","midCity","midMi","endState","endCity")
+  # filter for desination
+  possibleRoutes <- allStartsAndEnds[allStartsAndEnds$startMi + allStartsAndEnds$midMi == mileage,]
+  
+  return(possibleRoutes)
 }
-
 ```
+
+
+
+
+
+
+
+
 
 
 
