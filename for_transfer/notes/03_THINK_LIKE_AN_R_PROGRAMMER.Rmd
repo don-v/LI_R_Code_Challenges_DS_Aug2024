@@ -228,46 +228,163 @@ whoWon2 <- function(player1, player2) {
 
 #### 3-2: CC: DEALING WITH UNEXPECTED DATA
 
-# HERE -- 0:00!
+**RECOGNIE DIFFERNT TYPES OF ELEMENTS**
 
-**YOUR TASK**: 
+You'll be given a list of unknown values.
+
+**YOUR TASK**: Return a value according to the following rules:
+
+* The sum of any numbers in the lsit, each rounded up to the nearest integer ...
+* plus 1 if `TRUE`, 0 if `FALSE`.
+* plus the average length of all non-empty strings
+* minus the count of any empty strings.
+* Ignore anything else, including (but not limited to) `NA`.
 
 **PARAMETERS**: 
+`mysteryMeat`: A list full of unexpected elements
 
 **RESULT**: 
+`return`: A number based on the above rules.
 
 **EXAMPLE 1**: 
+Input: `mysteryMeat <- list("hello", 1, 3.14, TRUE, "")`
+Result: 10
+Explanation: 
+
+* Sum of any numbers, each number rounded up = 1 + 4: 5
+* Plus 1 for TRUE: 1
+* Average length of non-empty strings: 5
+* Count of empty strings: 1
+Total: 5 + 1 + 5 - 1 = 10
 
 **EXAMPLE 2**: 
+Input: `mysteryMeat <- list(3, "mice", "ran", 2, FALSE, "albama")`
+Result: 9.66667
+Explanation: 
 
+* Sum of any numbers, each number rounded up = 3 + 2: 5
+* Plus 1 for TRUE: 0
+* Average length of non-empty strings: 4.66667
+* Count of empty strings: 0
+Total: 5 + 0 + 4.66667 - 0 = 9.66667
 
 
 CODE PREPARATION:
 
 ```{r}
+# Variables to control whether to show the expected result and/or hints
+showExpectedResult <- FALSE
+showHints <- FALSE
+showPackages <- FALSE
+
+# Function to evaluate a list of values
+dealWithThis <- function(mysteryMeat) {
+  # Replace this line with the appropriate code
+  
+}
 ```
 
 
 TEST CODE:
 
 ```{r}
+# This is how your code will be called.
+# Your answer should be the largest value in the numbers array.
+# You can edit this code to try different testing cases.
+
+mysteryMeat <- list("hello", 1, 3.14, TRUE, "")
+# or
+# mysteryMeat <- list(3, “mice”, “ran”, 2, FALSE, “alabama")
+result <- dealWithThis(mysteryMeat)
 ```
 
 
 MYSOLUTION:
 
 ```{r}
+# Here’s a complete and correct R implementation for your described logic:
+
+
+# Function to evaluate a list of values
+dealWithThis <- function(mysteryMeat) {
+  # 1. Sum of numeric values, each rounded up to the nearest integer
+  num_sum <- sum(sapply(mysteryMeat, function(x) {
+    if (is.numeric(x)) ceiling(x) else 0
+  }))
+  
+  # 2. Add 1 if TRUE, 0 if FALSE
+  bool_sum <- sum(sapply(mysteryMeat, function(x) {
+    if (is.logical(x) && !is.na(x) && x) 1 else 0
+  }))
+  
+  # 3. Average length of all non-empty strings
+  string_lengths <- sapply(mysteryMeat, function(x) {
+    if (is.character(x) && nzchar(x)) nchar(x) else NA
+  })
+  avg_str_len <- mean(string_lengths, na.rm = TRUE)
+  if (is.nan(avg_str_len)) avg_str_len <- 0  # handle no non-empty strings
+  
+  # 4. Minus the count of empty strings
+  empty_str_count <- sum(sapply(mysteryMeat, function(x) {
+    is.character(x) && x == ""
+  }))
+  
+  # Final result
+  result <- num_sum + bool_sum + avg_str_len - empty_str_count
+  return(result)
+}
+```
+
+### ✅ Test cases
+
+```{r}
+# Example 1
+mysteryMeat <- list("hello", 1, 3.14, TRUE, "")
+dealWithThis(mysteryMeat)
+# Expected: 10
+
+# Example 2
+mysteryMeat <- list(3, "mice", "ran", 2, FALSE, "albama")
+dealWithThis(mysteryMeat)
+# Expected: 9.66667
 ```
 
 
 #### 3-2: SOLUTION: DEALING WITH UNEXPECTED DATA
 
 ```{r}
+dealWithThis2 <- function(mysteryMeat) {
+  mysterySum <- 0
+  cumulativeStrings <- c()
+  
+  for (valIndx in 1:length(mysteryMeat)) {
+    switch (typeof(mysteryMeat[[valIndx]]),
+            # plus - The sum of any numbers in the list, each of them rounded up to the nearest intenger
+            double = mysterySum <- mysterySum + ceiling(mysteryMeat[[valIndx]]),
+            # plus -1 if TRUE, 0 if FLSE
+            logical = mysterySum <- mysterySum + mysteryMeat[[valIndx]]
+            # Ignore anything else, including (but not limited to) NA
+          )
+    
+    # plus -- The average length fo all (non-empty) strings
+            if((typeof(mysteryMeat[[valIndx]]) == "character") &&
+              (nchar(mysteryMeat[[valIndx]]) > 0)) {
+                cumulativeStrings <- c(cumulativeStrings, mysteryMeat[[valIndx]])
+    }
+  }
+  mysterySum <- mysterySum + mean(nchar(cumulativeStrings))
+  
+  # minus the count of any empty strings
+  mysterySum <- mysterySum - sum(nchar(mysteryMeat) == 0)
+  
+  return(mysterySum)
+}
 ```
 
 
 #### 3-3: CC: FIND THE MIDDLE CITY
 
+# HERE -- 0:00!
 
 **YOUR TASK**: 
 
