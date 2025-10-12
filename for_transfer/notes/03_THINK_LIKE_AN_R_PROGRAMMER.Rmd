@@ -61,57 +61,174 @@ library(help = "datasets")  # Get list of datasets
 
 #### 3-1: CC: PLAY ROCK, PAPER, SCISSORS, LIZARD, SPOCK
 
-# HERE -- 0:00!
-
 We've all played rock, paper, scissors. Did you know there's an extended version of the game? It's called rock, papers, scissors,lizard, Spock. The action isn't difficult. Two people compete. Each person coutns to three then selects a gesture. The winner depends on this set of rules:
 
 * Scissors cuts paper.
 * Paper covers rock.
 * Rock crushes lizard.
 * Lizard poisons Spock.
+* Spock smashes scissors.
+* Scissors decapitate lizard.
+* Lizard eats paper.
+* Paper disproves Spock.
+* Spock vaporizes rock.
+* Rock crushes scissors. 
 
-
-**YOUR TASK**: 
+**YOUR TASK**: Create a funciton to determine the winner for each round.
 
 **PARAMETERS**: 
+`player1` and `player2`: Each is a string (from the supplied vector titled `RocPapSciLizSpo`)
+`player1`: is the choice from player #1.
+`player2`: is the choice from player #2.
 
-**RESULT**: 
+`RocPapSciLizSpo` refers to `c("rock", "paper", "scissors", "lizard", "spock")`
+
+**RESULT**: An integer: returns `1` if `player1` wins; returns `2` if `player2` wins; `0` if a tie occurs.
 
 **EXAMPLE 1**: 
+Input: `whoWon(player1 = "scissors", player2="paper")`
+Result: 1
+Explanation: Scissors cuts paper.
 
 **EXAMPLE 2**: 
+Input: `whoWon(player1 = "scissors", player2="paper")`
+Result: 1
+Explanation: Rock crushes Scissors.
+
+**EXAMPLE 2**: 
+Input: `whoWon(player1 = "scissors", player2="scissors")`
+Result: 0
+Explanation: It's a tie.
+
+
 
 
 
 CODE PREPARATION:
 
 ```{r}
+# Variables to control whether to show the expected result and/or hints
+showExpectedResult <- FALSE
+showHints <- FALSE
+showPackages <- FALSE
+
+# Supplied for your convenience
+RocPapSciLizSpo <- c("rock", "paper", "scissors", "lizard", "spock")
+
+# Function to determine the winner
+whoWon <- function(player1, player2) {
+  # insert your code here
+  
+ return(theWinner)
+}
 ```
 
 
 TEST CODE:
 
 ```{r}
+# This is how your code will be called.
+# You can edit this code to try different testing cases.
+player1 <- "rock"
+player2 <- "paper"
+result <- whoWon(player1, player2)
 ```
 
 
 MYSOLUTION:
 
 ```{r}
+# Here’s a clean and correct R implementation of your **Rock, Paper, Scissors, Lizard, Spock** function:
+
+# Supplied for your convenience
+RocPapSciLizSpo <- c("rock", "paper", "scissors", "lizard", "spock")
+
+# Function to determine the winner
+whoWon <- function(player1, player2) {
+  
+  # Handle tie
+  if (player1 == player2) {
+    theWinner <- 0
+    return(theWinner)
+  }
+  
+  # Define all winning combinations for player 1
+  winning_combos <- list(
+    rock     = c("scissors", "lizard"),
+    paper    = c("rock", "spock"),
+    scissors = c("paper", "lizard"),
+    lizard   = c("spock", "paper"),
+    spock    = c("scissors", "rock")
+  )
+  
+  # Determine the winner
+  if (player2 %in% winning_combos[[player1]]) {
+    theWinner <- 1   # Player 1 wins
+  } else {
+    theWinner <- 2   # Player 2 wins
+  }
+  
+  return(theWinner)
+}
 ```
 
+---
+
+### ✅ **Examples**
+
+```{r}
+whoWon("scissors", "paper")
+# [1] 1  (Scissors cuts paper)
+
+whoWon("rock", "scissors")
+# [1] 1  (Rock crushes scissors)
+
+whoWon("spock", "lizard")
+# [1] 2  (Lizard poisons Spock)
+
+whoWon("lizard", "lizard")
+# [1] 0  (Tie)
+```
+
+---
 
 #### 3-1: SOLUTION: PLAY ROCK, PAPER, SCISSORS, LIZARD, SPOCK
 
 ```{r}
+RocPapSciLizSpo <- c("rock", "paper", "scissors", "lizard", "spock")
+
+whoWon2 <- function(player1, player2) {
+  # create a truth table for the game
+  
+  rockWins <- c(F,F,T,T,F)
+  paperWins <- c(T,F,F,F,T)
+  scissorsWins <- c(F,T,F,T,F)
+  lizardWins <- c(F,T,F,F,T)
+  spockWins <- c(T,F,T,F,F)
+  
+  rpslsWinners <- matrix(c(rockWins,paperWins,scissorsWins,lizardWins,spockWins),
+                         dimnames = list(RocPapSciLizSpo),
+                         nrow = 5,
+                         byrow = TRUE)
+  
+  player1_Int <- which(RocPapSciLizSpo == player1)
+  if (player1_Int == 0) warning("Player One is an invalid choice")
+  player2_Int <- which(RocPapSciLizSpo == player2)
+  if (player2_Int == 0) warning("Player two is an invalid choice")
+  
+  if (player1_Int == player2_Int) {
+    theWinner <- 0
+  } else if (rpslsWinners[player1_Int, player2_Int]) {
+    theWinner <- 1
+  } else theWinner <- 2
+  
+  return(theWinner)
+}
 ```
-
-
-
-
 
 #### 3-2: CC: DEALING WITH UNEXPECTED DATA
 
+# HERE -- 0:00!
 
 **YOUR TASK**: 
 
