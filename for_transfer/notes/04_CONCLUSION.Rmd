@@ -61,3 +61,6 @@ library(help = "datasets")  # Get list of datasets
 
 #### 4-1: NEXT STEPS
 
+Next steps
+
+Congratulations on completing this course. The R programming language encourages a novel way to think about solving large data challenges. You can apply standard programming constructs with R, but if you strive to think like an R programmer, you'll find your solutions will run faster and be more succinct and understandable by your peers. This course provided a series of challenges to improve your knowledge of the R programming language. Working through these solutions hopefully provided you with new insights on programming. I encourage you to browse the extensive collection of courses available in this library. You'll find courses on statistics, visualization, and data analysis, all using the R programming language. I look forward to your comments both in this course and in the general LinkedIn community.
