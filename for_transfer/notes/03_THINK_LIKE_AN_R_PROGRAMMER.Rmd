@@ -61,6 +61,15 @@ library(help = "datasets")  # Get list of datasets
 
 #### 3-1: CC: PLAY ROCK, PAPER, SCISSORS, LIZARD, SPOCK
 
+# HERE -- 0:00!
+
+We've all played rock, paper, scissors. Did you know there's an extended version of the game? It's called rock, papers, scissors,lizard, Spock. The action isn't difficult. Two people compete. Each person coutns to three then selects a gesture. The winner depends on this set of rules:
+
+* Scissors cuts paper.
+* Paper covers rock.
+* Rock crushes lizard.
+* Lizard poisons Spock.
+
 
 **YOUR TASK**: 
 
