@@ -570,7 +570,7 @@ corrStock2 <- function(firstDate, lastDate) {
   
   return (cor(x = AAPLandIntSubset$Close,
           y = AAPLandIntSubset$value,
-          use = "no.or.complete"))
+          use = "na.or.complete"))
 }
 ```
 
